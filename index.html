@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBBS Admission | Armed Forces Medical Services</title>
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --secondary-blue: #0056b3;
+            --accent-gold: #ffcc00;
+            --light-gray: #f4f4f4;
+            --text-dark: #333;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            color: var(--text-dark);
+        }
+
+        .gov-top-bar {
+            background-color: #f1f1f1;
+            border-bottom: 1px solid #d9d9d9;
+            padding: 10px 5%;
+            min-height: 80px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .gov-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .gov-bar-item img.flag-icon {
+            height: 18px;
+            width: auto;
+            flex-shrink: 0;
+            border: 1px solid #ccc;
+        }
+
+        .gov-bar-item img.emblem-icon {
+            height: 24px;
+            width: auto;
+            flex-shrink: 0;
+        }
+
+        /* Top Header */
+        header {
+            background-color: white;
+            padding: 10px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .logo-section img {
+            height: 80px;
+            max-width: 100%;
+            height: auto;
+            flex-shrink: 0;
+        }
+
+        .logo-section img:first-child {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .logo-section img:nth-child(2) {
+            width: auto;
+            max-width: 400px;
+            max-height: 80px;
+            object-fit: contain;
+        }
+
+        .site-title {
+            min-width: 0;
+        }
+
+        .site-title h1 {
+            font-size: 22px;
+            color: var(--primary-blue);
+            margin: 0;
+            text-transform: uppercase;
+            overflow-wrap: anywhere;
+        }
+
+        .site-title p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: bold;
+            color: #666;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-info {
+            text-align: right;
+            font-size: 12px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 10px 5%;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav ul li {
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        nav ul li:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Marquee Updates */
+        .updates-bar {
+            background: #e9ecef;
+            padding: 5px 5%;
+            font-size: 13px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .updates-bar marquee {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Main Content */
+        .container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            padding: 20px 5%;
+        }
+
+        .news-section, .notifications {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 20px;
+            min-width: 0;
+        }
+
+        h2.section-header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 10px;
+            margin-top: 0;
+            font-size: 18px;
+            border-radius: 2px;
+        }
+
+        .news-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .news-item > div {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .new-tag {
+            background: red;
+            color: white;
+            font-size: 10px;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .news-link {
+            text-decoration: none;
+            color: var(--secondary-blue);
+            font-weight: 500;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .news-link:hover {
+            text-decoration: underline;
+        }
+
+        .pdf-info {
+            font-size: 12px;
+            color: #777;
+            margin-left: 5px;
+        }
+
+        /* PowerPoint Slide Section Styling */
+        .ppt-section {
+            padding: 20px 5%;
+            margin-top: 20px;
+        }
+
+        .ppt-container {
+            max-width: 900px;
+            margin: auto;
+            position: relative;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .ppt-header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 12px 20px;
+            margin: 0;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ppt-slide-wrapper {
+            position: relative;
+            text-align: center;
+            background-color: #f8f9fa;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ppt-slide {
+            display: none;
+            width: 100%;
+        }
+
+        .ppt-slide.active {
+            display: block;
+        }
+
+        .ppt-slide img {
+            max-width: 100%;
+            max-height: 600px;
+            width: auto;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+
+        .ppt-prev, .ppt-next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: auto;
+            padding: 14px 18px;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            transition: 0.3s ease;
+            border-radius: 0 4px 4px 0;
+            user-select: none;
+            background-color: rgba(0, 51, 102, 0.7);
+        }
+
+        .ppt-next {
+            right: 0;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .ppt-prev {
+            left: 0;
+        }
+
+        .ppt-prev:hover, .ppt-next:hover {
+            background-color: rgba(0, 51, 102, 0.95);
+        }
+
+        .ppt-controls {
+            text-align: center;
+            padding: 15px;
+            background: #fff;
+            border-top: 1px solid #eee;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .ppt-dot {
+            cursor: pointer;
+            height: 12px;
+            width: 12px;
+            margin: 0 4px;
+            background-color: #ccc;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+
+        .ppt-dot.active, .ppt-dot:hover {
+            background-color: var(--primary-blue);
+        }
+
+        .ppt-badge {
+            background: var(--accent-gold);
+            color: #000;
+            padding: 3px 8px;
+            font-size: 12px;
+            border-radius: 3px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .bg-slideshow {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: 0.2; /* 80% transparent */
+        }
+
+        .bg-slideshow img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: slideFadeUp 15s infinite ease-in-out;
+        }
+
+        .bg-slideshow img:nth-child(1) { animation-delay: 0s; }
+        .bg-slideshow img:nth-child(2) { animation-delay: 3s; }
+        .bg-slideshow img:nth-child(3) { animation-delay: 6s; }
+        .bg-slideshow img:nth-child(4) { animation-delay: 9s; }
+        .bg-slideshow img:nth-child(5) { animation-delay: 12s; }
+
+        @keyframes slideFadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            6% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            26% {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: #ccc;
+            padding: 30px 5%;
+            margin-top: 50px;
+            font-size: 13px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .footer-grid > div {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #444;
+            margin-top: 20px;
+            padding-top: 20px;
+        }
+
+        /* Tablet / Mobile Responsiveness */
+        @media (max-width: 900px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .contact-info {
+                text-align: left;
+                white-space: normal;
+            }
+
+            .logo-section img:nth-child(2) {
+                max-width: 240px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gov-top-bar {
+                min-height: auto;
+                padding: 8px 4%;
+                font-size: 12px;
+            }
+
+            header, nav, .updates-bar, .container, .ppt-section, footer {
+                padding-left: 4%;
+                padding-right: 4%;
+            }
+
+            .logo-section {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .logo-section img:first-child {
+                width: 56px;
+                height: 56px;
+            }
+
+            .logo-section img:nth-child(2) {
+                max-width: 100%;
+                max-height: 56px;
+            }
+
+            .site-title h1 {
+                font-size: 18px;
+            }
+
+            .site-title p {
+                font-size: 12.5px;
+            }
+
+            nav ul {
+                gap: 10px 16px;
+            }
+
+            nav ul li {
+                font-size: 13px;
+            }
+
+            .news-section, .notifications {
+                padding: 14px;
+            }
+
+            h2.section-header, .ppt-header {
+                font-size: 16px;
+            }
+
+            .ppt-slide-wrapper {
+                min-height: 240px;
+            }
+
+            .ppt-slide img {
+                max-height: 320px;
+            }
+
+            .ppt-prev, .ppt-next {
+                padding: 10px 12px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Government of India & Ministry of Defence Top Header -->
+<div class="gov-top-bar">
+    <div class="gov-bar-item">
+        <img src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg" alt="Indian Flag" class="flag-icon">
+        <span>भारत सरकार | Government of India</span>
+    </div>
+    <div class="gov-bar-item">
+        <span>रक्षा मंत्रालय | Ministry of Defence</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" alt="National Emblem of India" class="emblem-icon">
+    </div>
+</div>
+
+<header>
+    <div class="logo-section">
+<img src="https://www.image2url.com/r2/default/images/1798660302201-1f524e19-6baa-4f48-9865-345634593313.png" alt="Mountain peaks" width="80px" height="80px">
+<img src="https://www.image2url.com/r2/default/images/1798660741310-e3684d85-dc39-4e5a-8a66-18efe67f7ca7.png" alt="Mountain peaks" width="400px" height="80px">
+
+
+        <!-- Placeholder for AFMC -->
+        
+        <div class="site-title">
+            <h1>Armed Forces Medical College Pune</h1>
+            <p>Armed Forces Medical Services, Ministry of Defence, Government of India</p>
+        </div>
+    </div>
+    <div class="contact-info" style="text-align: right; font-size: 12px;">
+        Helpline No: +91-755-538-4122
+    </div>
+</header>
+
+<div class="bg-slideshow" aria-hidden="true">
+  <img src="https://www.image2url.com/r2/default/images/1798663174180-f617aabf-77d3-4d08-919a-42186b0c7ad4.webp" alt="">
+  <img src="https://www.image2url.com/r2/default/images/1798663220772-7205637d-de48-48c9-87c0-049fcc84f9ea.webp" alt="">
+  <img src="https://www.image2url.com/r2/default/images/1798663228470-e086a883-e175-4f92-8047-2786a3570060.webp" alt="">
+  <img src="https://www.image2url.com/r2/default/images/1798663236730-3b15dafa-5c0d-4e51-a0e3-3adafac564ed.jpeg" alt="">
+  <img src="https://www.image2url.com/r2/default/images/1798663149011-b84ab85d-302e-403f-b506-f2b7227caf42.webp" alt="">
+</div>
+
+<nav>
+    <ul>
+        <li>Home</li>
+        <li>About AFMS</li>
+        <li style="color: var(--accent-gold);">Admission MBBS</li>
+        <li>Courses</li>
+        <li>Manuals</li>
+        <li>RTI</li>
+    </ul>
+</nav>
+
+<div class="updates-bar">
+    <strong>Updates:</strong> <marquee behavior="scroll" direction="left">
+  |  FAQ Related to Medical Standards at AFMC, Pune - 2026  |  Final Merit List Candidates for MBBS admission at AFMC Pune 2025  | Information Brochure for Admission to MBBS Course at AFMC, Pune - 2026  | Flow Chart For MBBS Admission 2026</marquee>
+</div>
+
+<div class="container">
+    <!-- Main Admission News Area -->
+    <div class="news-section">
+        <h2 class="section-header">MBBS Admission News & Highlights</h2>
+
+
+<div class="news-item">
+            <span class="new-tag">New</span>
+            <div>
+                <a href="https://www.image2url.com/r2/default/documents/1788854462421-abe068b7-7cfd-4714-ab15-09350c71b151.pdf" class="news-link">FAQ Related to Medical Standards at AFMC, Pune - 2026 </a>
+                <span class="pdf-info">(05/09/2026)</span> <span style="animation: blink 1s infinite; color: gold;">New</span>
+            </div>
+        </div>
+
+
+
+        
+        <div class="news-item">
+            <span class="new-tag">New</span>
+            <div>
+                <a href="https://raw.githubusercontent.com/afmc-pune/afmc-admission/refs/heads/main/information%20broucher%202026.pdf" class="news-link">Information Brochure for Admission to MBBS Course at AFMC, Pune - 2026 </a>
+                <span class="pdf-info">(12/08/2026)</span> <span style="animation: blink 1s infinite; color: gold;">New</span>
+            </div>
+        </div>
+
+
+<div class="news-item">
+            <span class="new-tag">New</span>
+            <div>
+                <a href="https://www.image2url.com/r2/default/documents/1787443056613-479c0bff-0bb7-4f86-a393-d4d4e30bf490.pdf" class="news-link">Flow Chart For MBBS Admission 2026 </a>
+                <span class="pdf-info">(12/08/2026)</span> <span style="animation: blink 1s infinite; color: gold;">New</span>
+            </div>
+        </div>
+
+
+
+        <div class="news-item">
+<span class="new-tag">OLD</span>
+            <div>
+                <a href="https://www.image2url.com/r2/default/documents/1787442989523-a4379257-d94f-4812-84ae-34db58cbc8ab.pdf" class="news-link">Final Merit List Candidates for MBBS admission at AFMC Pune 2025 </a>
+                <span class="pdf-info">(06/08/2026)</span> 
+            </div>
+        </div>
+
+        <div class="news-item">
+            <div>
+                <a href="#" class="news-link">Admission Notice-II for reserve list candidates for MBBS admission at AFMC Pune 2025</a>
+                <span class="pdf-info">(05/04/2026)</span>
+            </div>
+        </div>
+
+        <div class="news-item">
+            <div>
+                <a href="#" class="news-link">Admission Notice-IV for reserve list candidates for MBBS admission at AFMC Pune 2025</a>
+                <span class="pdf-info">(25/02/2026)</span>
+            </div>
+        </div>
+
+        <div class="news-item" style="margin-top: 20px;">
+            <a href="https://www.image2url.com/r2/default/documents/1787443056613-479c0bff-0bb7-4f86-a393-d4d4e30bf490.pdf"
+   class="news-link"
+   style="font-weight: 800; font-size: 1.25rem; line-height: 1.4;">
+  AFMC MBBS Admission 2026 Candidate Registration -
+</a>
+        </div>
+    </div>
+
+    <!-- Sidebar Notifications -->
+    <div class="notifications">
+        <h2 class="section-header">Important Notice</h2>
+        <p style="font-size: 14px; line-height: 1.6;">
+            Candidates seeking admission to the MBBS course at AFMC Pune are advised to stay updated with the NEET UG counselling schedule provided by the Medical Counselling Committee (MCC).
+        </p>
+        <hr>
+        <p style="font-size: 13px; color: #555;">
+            <strong>O/o DGAFMS/DG-1D</strong><br>
+            Room No 501, 5th Floor, 'A' Block<br>
+            Defence Offices Complex, New Delhi-110023
+        </p>
+    </div>
+</div>
+
+<!-- PowerPoint Slide Presentation Section -->
+<div class="ppt-section">
+    <div class="ppt-container">
+        <div class="ppt-header">
+            <span>Photo Gallery</span>
+            <span class="ppt-badge" id="slide-indicator">1 of 14</span>
+        </div>
+        <div class="ppt-slide-wrapper">
+            <div class="ppt-slide active">
+                <img src="https://www.image2url.com/r2/default/images/1787521775351-ef052c1c-e1c8-4f06-b3cd-198603a4cb44.jpeg" alt="Slide 1">
+            </div>
+
+<div class="ppt-slide">
+                <img src="https://www.image2url.com/r2/default/images/1798663236730-3b15dafa-5c0d-4e51-a0e3-3adafac564ed.jpeg" alt="Slide 2">
+            </div>
+
+<div class="ppt-slide">
+                <img src="https://www.image2url.com/r2/default/images/1798663228470-e086a883-e175-4f92-8047-2786a3570060.webp" alt="Slide 2">
+            </div>
+
+<div class="ppt-slide">
+                <img src="https://www.image2url.com/r2/default/images/1798663220772-7205637d-de48-48c9-87c0-049fcc84f9ea.webp" alt="Slide 2">
+            </div>
+
+<div class="ppt-slide">
+                <img src="https://www.image2url.com/r2/default/images/1798663174180-f617aabf-77d3-4d08-919a-42186b0c7ad4.webp" alt="Slide 2">
+            </div>
+
+<div class="ppt-slide">
+                <img src="https://www.image2url.com/r2/default/images/1798663149011-b84ab85d-302e-403f-b506-f2b7227caf42.webp" alt="Slide 2">
+            </div>
+
+
+
+
+
+            <div class="ppt-slide">
+                <img src="https://www.image2url.com/r2/default/images/1787521847351-0ae8e6fc-84b8-4a76-b480-a7fd20b29213.jpeg" alt="Slide 2">
+            </div>
+
+
+
+
+
+            <div class="ppt-slide">
+                <img src="https://www.image2url.com/r2/default/images/1787521881470-106b4b91-25e2-46f3-9e24-5b4f0974a5f3.jpg" alt="Slide 3">
+            </div>
+            <div class="ppt-slide">
+                <img src="https://www.image2url.com/r2/default/images/1787521924352-e6185ca6-5f13-431d-b894-5919f5eb3895.jpeg" alt="Slide 4">
+            </div>
+            <div class="ppt-slide">
+                <img src="https://www.image2url.com/r2/default/images/1787521948849-86c3f1aa-6deb-458d-a804-70d97d6a534e.jpg" alt="Slide 5">
+            </div>
+            <div class="ppt-slide">
+                <img src="https://www.image2url.com/r2/default/images/1787522058321-07df841c-5b4e-459e-936a-150b7fda5fd0.png" alt="Slide 6">
+            </div>
+            <div class="ppt-slide">
+                <img src="https://www.image2url.com/r2/default/images/1798663228470-e086a883-e175-4f92-8047-2786a3570060.webp" alt="Slide 7">
+            </div>
+            <div class="ppt-slide">
+                <img src="https://www.image2url.com/r2/default/images/1787522112997-d4ed0197-0f73-40aa-be96-897ff1f5636f.jpeg" alt="Slide 8">
+            </div>
+            <div class="ppt-slide">
+                <img src="https://www.image2url.com/r2/default/images/1787522131193-a64f2fbe-70ca-44c5-9e15-1f888a02aa74.jpg" alt="Slide 9">
+            </div>
+
+            <a class="ppt-prev" onclick="moveSlide(-1)">&#10094;</a>
+            <a class="ppt-next" onclick="moveSlide(1)">&#10095;</a>
+        </div>
+        <div class="ppt-controls">
+            <span class="ppt-dot active" onclick="setSlide(0)"></span>
+            <span class="ppt-dot" onclick="setSlide(1)"></span>
+            <span class="ppt-dot" onclick="setSlide(2)"></span>
+            <span class="ppt-dot" onclick="setSlide(3)"></span>
+            <span class="ppt-dot" onclick="setSlide(4)"></span>
+            <span class="ppt-dot" onclick="setSlide(5)"></span>
+            <span class="ppt-dot" onclick="setSlide(6)"></span>
+            <span class="ppt-dot" onclick="setSlide(7)"></span>
+            <span class="ppt-dot" onclick="setSlide(8)"></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentSlideIndex = 0;
+    const slides = document.querySelectorAll('.ppt-slide');
+    const dots = document.querySelectorAll('.ppt-dot');
+    const indicator = document.getElementById('slide-indicator');
+    const pptContainer = document.querySelector('.ppt-container');
+    let slideTimer = null;
+
+    function showSlide(index) {
+        if (index >= slides.length) currentSlideIndex = 0;
+        else if (index < 0) currentSlideIndex = slides.length - 1;
+        else currentSlideIndex = index;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === currentSlideIndex);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentSlideIndex);
+        });
+
+        if (indicator) {
+            indicator.textContent = `Slide ${currentSlideIndex + 1} of ${slides.length}`;
+        }
+    }
+
+    function moveSlide(step) {
+        showSlide(currentSlideIndex + step);
+        restartTimer();
+    }
+
+    function setSlide(index) {
+        showSlide(index);
+        restartTimer();
+    }
+
+    function startTimer() {
+        slideTimer = setInterval(() => {
+            showSlide(currentSlideIndex + 1);
+        }, 5000); // 3 seconds interval
+    }
+
+    function restartTimer() {
+        clearInterval(slideTimer);
+        startTimer();
+    }
+
+    // Initialize carousel timer
+    startTimer();
+
+    // Pause timer on hover and resume on leave
+    if (pptContainer) {
+        pptContainer.addEventListener('mouseenter', () => clearInterval(slideTimer));
+        pptContainer.addEventListener('mouseleave', () => startTimer());
+    }
+</script>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4>About Us</h4>
+            <p>The Armed Forces Medical Services (AFMS) dedicated to meeting the healthcare needs of Armed Forces personnel and their dependents.</p>
+        </div>
+        <div>
+            <h4>Quick Links</h4>
+            <ul style="list-style: none; padding: 0;">
+                <li>Admission Policy</li>
+                <li>Seat Matrix</li>
+                <li>Merit Lists</li>
+            </ul>
+        </div>
+        <div>
+            <h4>Contact Details</h4>
+            <p>Email: afmcpune.dgms@gmail.com<br>Phone: +91-755-538-4122</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 Armed Forces Medical Services. Content Provided by AFMS.
+    </div>
+</footer>
+
+</body>
+</html>
